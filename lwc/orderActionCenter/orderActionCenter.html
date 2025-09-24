@@ -1,0 +1,150 @@
+<template>
+    <!-- 🔹 Date Filter -->
+    <div class="slds-grid slds-gutters slds-m-bottom_medium">
+        <div class="slds-col">
+            <lightning-input type="date" label="Start Date" value={startDate} onchange={handleDateChange}></lightning-input>
+        </div>
+        <div class="slds-col">
+            <lightning-input type="date" label="End Date" value={endDate} onchange={handleDateChange}></lightning-input>
+        </div>
+        <div class="slds-col slds-align-bottom">
+            <lightning-button variant="brand" label="Apply Filter" onclick={applyDateFilter}></lightning-button>
+            <lightning-button class="slds-m-left_small" variant="neutral" label="Clear Filter" onclick={clearDateFilter}></lightning-button>
+        </div>
+    </div>
+
+    <!-- 🔹 Order Status Breakdown -->
+    <h5 class="section-title">
+        Order Status Breakdown
+        <template if:true={counts.TotalOrders}>
+            <span class="slds-text-body_small slds-m-left_small">
+                (Total: {counts.TotalOrders} orders)
+            </span>
+        </template>
+    </h5>
+    <div class="tile-grid">
+        <div class="tile blue" data-key="NewOrders" onclick={handleTileClick}>
+            <lightning-icon icon-name="utility:clock" size="small"></lightning-icon>
+            <p class="label">New Orders</p>
+            <p class="count">{counts.NewOrders}</p>
+        </div>
+        <div class="tile orange" data-key="BeingPrepared" onclick={handleTileClick}>
+            <lightning-icon icon-name="utility:package" size="small"></lightning-icon>
+            <p class="label">Being Prepared</p>
+            <p class="count">{counts.BeingPrepared}</p>
+        </div>
+        <div class="tile purple" data-key="InDelivery" onclick={handleTileClick}>
+            <lightning-icon icon-name="utility:truck" size="small"></lightning-icon>
+            <p class="label">In Delivery</p>
+            <p class="count">{counts.InDelivery}</p>
+        </div>
+        <div class="tile green" data-key="Delivered" onclick={handleTileClick}>
+            <lightning-icon icon-name="utility:check" size="small"></lightning-icon>
+            <p class="count">{counts.Delivered}</p>
+            <p class="label">Delivered</p>
+        </div>
+    </div>
+
+    <!-- 🔹 Orders Requiring Action -->
+    <h3 class="section-title">Orders Requiring Action</h3>
+    <div class="tile-grid">
+        <div class="tile red action-tile" data-key="AddressValidation" onclick={handleTileClick}>
+            <div class="tile-content">
+                <div>
+                    <p class="label">Address Validation</p>
+                    <p class="count">{counts.AddressValidation}</p>
+                    <p class="subtext">Needs immediate attention</p>
+                </div>
+                <lightning-icon icon-name="utility:location" size="small"></lightning-icon>
+            </div>
+        </div>
+
+        <div class="tile teal action-tile" data-key="PendingConfirmation" onclick={handleTileClick}>
+            <div class="tile-content">
+                <div>
+                    <p class="label">Pending Confirmation</p>
+                    <p class="count">{counts.PendingConfirmation}</p>
+                    <p class="subtext">Awaiting customer response</p>
+                </div>
+                <lightning-icon icon-name="utility:page" size="small"></lightning-icon>
+            </div>
+        </div>
+
+        <div class="tile pink action-tile" data-key="DuplicateOrders" onclick={handleTileClick}>
+            <div class="tile-content">
+                <div>
+                    <p class="label">Duplicate Orders</p>
+                    <p class="count">{counts.DuplicateOrders}</p>
+                    <p class="subtext">Requires review</p>
+                </div>
+                <lightning-icon icon-name="utility:copy" size="small"></lightning-icon>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 🔹 Orders List -->
+    <template if:true={hasOrders}>
+        <lightning-card title={selectedTitle}>
+            <!-- <lightning-button 
+                slot="actions"
+                variant="neutral"
+                label="Close"
+                alternative-text="Close"
+                onclick={handleClose}>
+            </lightning-button> -->
+
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-p-around_medium">
+                    <lightning-spinner size="medium" alternative-text="Loading orders..."></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:false={isLoading}>
+                <c-order-action-center-datatable
+                    key-field="Id"
+                    data={orders}
+                    columns={columns}
+                    hide-checkbox-column="true"
+                    onrowaction={handleRowAction}>
+                </c-order-action-center-datatable>
+
+                <!-- Pagination -->
+                <div class="slds-m-around_small slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+
+                    <!-- Left side: page size selector -->
+                    <div class="slds-grid slds-grid_vertical-align-center">
+                        <span class="slds-m-right_small">Records per page:</span>
+                        <lightning-combobox
+                            value={pageSize}
+                            options={pageSizeOptions}
+                            onchange={handlePageSizeChange}
+                            variant="label-hidden"
+                            class="slds-size_xx-small">
+                        </lightning-combobox>
+                    </div>
+
+                    <!-- Center: page info -->
+                    <div>Page {currentPage} of {totalPages}</div>
+
+                    <!-- Right side: navigation buttons -->
+                    <div>
+                        <lightning-button 
+                            label="Previous" 
+                            onclick={prevPage} 
+                            disabled={disablePrev}
+                            class="slds-m-right_x-small">
+                        </lightning-button>
+
+                        <lightning-button 
+                            label="Next" 
+                            onclick={nextPage} 
+                            disabled={disableNext}>
+                        </lightning-button>
+                    </div>
+                </div>
+
+            </template>
+        </lightning-card>
+    </template>
+</template>

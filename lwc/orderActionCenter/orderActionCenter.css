@@ -1,0 +1,150 @@
+.section-title {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin: 1rem 0;
+}
+.tile-grid {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.tile {
+    flex: 1;
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+.tile:hover {
+    background: #f8faff;
+}
+.tile .count {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+.tile .label {
+    font-size: 0.9rem;
+    color: #444;
+}
+.tile .subtext {
+    font-size: 0.8rem;
+    color: #f56a00;
+}
+
+/* 🔹 Order Status Breakdown */
+.tile.blue .count {
+    color: #1677ff;
+}
+.tile.blue lightning-icon {
+    --sds-c-icon-color-foreground-default: #1677ff;
+}
+
+.tile.orange .count {
+    color: #faad14;
+}
+.tile.orange lightning-icon {
+    --sds-c-icon-color-foreground-default: #faad14;
+}
+
+.tile.purple .count {
+    color: #722ed1;
+}
+.tile.purple lightning-icon {
+    --sds-c-icon-color-foreground-default: #722ed1;
+}
+
+.tile.green .count {
+    color: #52c41a;
+}
+.tile.green lightning-icon {
+    --sds-c-icon-color-foreground-default: #52c41a;
+}
+
+/* 🔹 Orders Requiring Action custom colors */
+.tile.red {
+    background: #fff1f0;
+    border: 1px solid #ff4d4f;
+    color: #ff4d4f;
+}
+.tile.red .count {
+    color: #ff4d4f;
+}
+.tile.red lightning-icon {
+    --sds-c-icon-color-foreground-default: #ff4d4f;
+}
+
+.tile.teal {
+    background: #e6fffb;
+    border: 1px solid #13c2c2;
+    color: #13c2c2;
+}
+.tile.teal .count {
+    color: #13c2c2;
+}
+.tile.teal lightning-icon {
+    --sds-c-icon-color-foreground-default: #13c2c2;
+}
+
+.tile.pink {
+    background: #fff0f6;
+    border: 1px solid #eb2f96;
+    color: #eb2f96;
+}
+.tile.pink .count {
+    color: #eb2f96;
+}
+.tile.pink lightning-icon {
+    --sds-c-icon-color-foreground-default: #eb2f96;
+}
+
+.action-tile {
+    border: 1px solid #fa8c16;
+}
+.slds-float_right {
+    float: right;
+}
+
+/* 🔹 Status badge */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+.status-badge.blue { background: #1677ff; }
+.status-badge.green { background: #52c41a; }
+.status-badge.purple { background: #722ed1; }
+.status-badge.orange { background: #fa8c16; }
+.status-badge.yellow { background: #faad14; }
+.status-badge.gray { background: #888; }
+
+/* Layout for left text + right icon */
+.tile-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+}
+
+.tile-content .count {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+}
+
+.tile-content .label {
+    font-size: 0.9rem;
+    color: #444;
+    margin: 0.25rem 0;
+}
+
+.tile-content .subtext {
+    font-size: 0.8rem;
+    color: #f56a00;
+    margin: 0;
+}

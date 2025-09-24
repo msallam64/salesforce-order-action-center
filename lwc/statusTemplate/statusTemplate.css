@@ -1,0 +1,14 @@
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+}
+.status-badge.blue { background: #1677ff; }
+.status-badge.green { background: #52c41a; }
+.status-badge.purple { background: #722ed1; }
+.status-badge.orange { background: #fa8c16; }
+.status-badge.yellow { background: #faad14; }
+.status-badge.gray { background: #888; }
